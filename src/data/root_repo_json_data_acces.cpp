@@ -21,3 +21,13 @@ std::vector<RootRepo> RootRepoJsonDataAccess::get_root_repos() const
 
     return repos;
 }
+
+void RootRepoJsonDataAccess::add_root_repo(const RootRepo &value) const {
+    // TODO: Validate that the repo doesn't already exist in the list
+    // and that the path is valid and points to a git repository
+    auto repoVector = get_root_repos();
+    repoVector.push_back(value);
+    nlohmann::json j = repoVector;
+    auto s = j.dump(2);
+    write_config_file_content("repo_list.json", s);
+}

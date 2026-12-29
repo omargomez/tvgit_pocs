@@ -8,4 +8,5 @@ class RootRepoJsonDataAccess final : public RootRepoDataAccess
 {
 public:
     std::vector<RootRepo> get_root_repos() const override;
+    void add_root_repo(const RootRepo &) const override;
 };

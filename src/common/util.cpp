@@ -44,6 +44,29 @@ std::string get_config_file_content(const std::string& config_file_name) {
     return std::string(std::istreambuf_iterator<char>(config_file), std::istreambuf_iterator<char>());
 }
 
+void write_config_file_content(const std::string& config_file_name, std::string_view content) {
+    const std::filesystem::path config_file_path = get_app_config_path() / config_file_name;
+    const std::filesystem::path parent_dir = config_file_path.parent_path();
+
+    if (!parent_dir.empty()) {
+        std::filesystem::create_directories(parent_dir);
+    }
+
+    std::ofstream config_file(config_file_path, std::ios::out | std::ios::binary | std::ios::trunc);
+    if (!config_file.is_open()) {
+        throw std::runtime_error("Unable to open config file for writing: " + config_file_path.string());
+    }
+
+    if (!content.empty()) {
+        config_file.write(content.data(), static_cast<std::streamsize>(content.size()));
+    }
+
+    config_file.flush();
+    if (!config_file) {
+        throw std::runtime_error("Unable to write config file: " + config_file_path.string());
+    }
+}
+
 std::vector<std::string> get_repo_list() {
     auto repo_str = get_config_file_content("repo_list.json");
     nlohmann::json parsed = nlohmann::json::parse(repo_str);
