@@ -105,6 +105,7 @@ void TVGitApp::addRepository()
             auto repoResult = RootRepo::buildFromPath(selection);
             if (repoResult) {
                 model.add_root_repo(repoResult.value());
+                reloadMenuBar();
             } else {
                 showError(repoResult.error().message);
             }
@@ -112,6 +113,13 @@ void TVGitApp::addRepository()
         }
         destroy(d);
     }
+}
+
+void TVGitApp::reloadMenuBar()
+{
+    destroy( menuBar );
+    menuBar = initMenuBar( getExtent() );
+    insert( menuBar );
 }
 
 // Counts the rows TStaticText needs, following its word wrapping rules

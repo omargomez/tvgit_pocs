@@ -48,5 +48,6 @@ private:
     static TSubMenu *repos_menu();
     void showBranches(const RootRepo &repo);
     void addRepository();
+    void reloadMenuBar();
     void showError(const std::string &message);
 };
