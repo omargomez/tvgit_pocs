@@ -5,6 +5,7 @@
 #define Uses_TEvent
 #define Uses_TRect
 #define Uses_TDialog
+#define Uses_TChDirDialog
 #define Uses_TStaticText
 #define Uses_TButton
 #define Uses_TMenuBar
@@ -23,6 +24,7 @@
 
 // Libgit
 const int GreetThemCmd = 100;
+const int FileAddRepoCmd = 101;
 const int RepoCommand = 10000;
 
 class TVGitApp : public TApplication, 
@@ -45,4 +47,6 @@ private:
     void greetingBox();
     static TSubMenu *repos_menu();
     void showBranches(const RootRepo &repo);
+    void addRepository();
+    void showError(const std::string &message);
 };
